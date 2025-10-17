@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>관리자 페이지</title>
+  <link rel="stylesheet" href="/style.css">
+</head>
+<body>
+  <h1>AS 접수 내역</h1>
+  <table border="1">
+    <tr>
+      <th>ID</th><th>이름</th><th>연락처</th><th>제품</th><th>증상</th><th>상태</th><th>변경</th>
+    </tr>
+    <% requests.forEach(r => { %>
+      <tr>
+        <td><%= r.id %></td>
+        <td><%= r.name %></td>
+        <td><%= r.phone %></td>
+        <td><%= r.product %></td>
+        <td><%= r.issue %></td>
+        <td><%= r.status %></td>
+        <td>
+          <form action="/update/<%= r.id %>" method="POST">
+            <select name="status">
+              <option value="접수">접수</option>
+              <option value="진행중">진행중</option>
+              <option value="완료">완료</option>
+            </select>
+            <button type="submit">변경</button>
+          </form>
+        </td>
+      </tr>
+    <% }) %>
+  </table>
+</body>
+</html>

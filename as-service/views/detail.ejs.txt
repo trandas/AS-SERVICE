@@ -1,0 +1,21 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>AS 상세 조회</title>
+  <link rel="stylesheet" href="/style.css">
+</head>
+<body>
+  <h1>AS 접수 상세</h1>
+  <table border="1">
+    <tr><th>접수번호</th><td><%= request.id %></td></tr>
+    <tr><th>이름</th><td><%= request.name %></td></tr>
+    <tr><th>연락처</th><td><%= request.phone %></td></tr>
+    <tr><th>제품명</th><td><%= request.product %></td></tr>
+    <tr><th>증상</th><td><%= request.issue %></td></tr>
+    <tr><th>상태</th><td><%= request.status %></td></tr>
+    <tr><th>접수일</th><td><%= request.created_at %></td></tr>
+  </table>
+  <br>
+  <a href="/">홈으로</a>
+</body>
+</html>
